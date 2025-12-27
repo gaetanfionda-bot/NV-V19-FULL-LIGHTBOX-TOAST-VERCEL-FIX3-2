@@ -1,0 +1,273 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* STYLE GLOBAL */
+body {
+  background-color: #000000;
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-family: "Cinzel", serif;
+}
+
+/* HALO PULSE AUTOUR DES ÉLÉMENTS ROUGES */
+@keyframes haloPulse {
+  0%,100%{
+    box-shadow:
+      0 0 12px 4px rgba(204,16,16,.45),
+      0 0 40px 10px rgba(204,16,16,.3);
+  }
+  50%{
+    box-shadow:
+      0 0 28px 12px rgba(204,16,16,.9),
+      0 0 75px 26px rgba(204,16,16,.6);
+  }
+}
+.halo-sync {
+  animation: haloPulse 4s ease-in-out infinite;
+  transition: all .3s ease;
+}
+
+/* Neon clignotant (bouton ESHOP à gauche) */
+.nv-eshop-neon{
+  animation: nvNeonBlink 1.2s infinite;
+}
+
+@keyframes nvNeonBlink{
+  0%, 100%{ filter: brightness(1.0); }
+  50%{ filter: brightness(1.7); }
+}
+
+/* GLOW TEXTE ROUGE */
+@keyframes textGlow {
+  0%,100%{
+    text-shadow:
+      0 0 10px rgba(204,16,16,.45),
+      0 0 30px rgba(204,16,16,.25);
+  }
+  50%{
+    text-shadow:
+      0 0 20px rgba(204,16,16,.95),
+      0 0 40px rgba(204,16,16,.7);
+  }
+}
+.title-halo {
+  animation: textGlow 4s ease-in-out infinite;
+}
+
+/* LOGO NIGHT VISION PULSÉ */
+@keyframes pulseGlowLogo {
+  0%,100% {
+    text-shadow:
+      0 0 20px rgba(204,16,16,0.6),
+      0 0 40px rgba(204,16,16,0.4);
+    color: #CC1010;
+  }
+  50% {
+    text-shadow:
+      0 0 40px rgba(204,16,16,0.95),
+      0 0 80px rgba(204,16,16,0.6);
+    color: #ff3030;
+  }
+}
+.logo-animated {
+  animation: pulseGlowLogo 2s infinite ease-in-out;
+}
+
+.nv-radius{ border-radius: 16px; }
+.nv-brand-title{
+  display:inline-block;
+  font-weight: 800;
+  letter-spacing: .28em;
+  color: #CC1010;
+  font-size: 14px;
+  line-height: 1;
+}
+@media (min-width: 768px){
+  .nv-brand-title{ font-size: 16px; }
+}
+
+/* HEADER GLASS NOIR */
+.nv-header {
+  backdrop-filter: blur(2px);
+  background: rgba(0,0,0,.22);
+  border-bottom: 1px solid rgba(204,16,16,.18);
+}
+
+/* CARTES PREMIUM */
+.card {
+  background:#0b0b0b;
+  border:1px solid #262626;
+  transition: transform .18s ease, box-shadow .22s ease, border-color .22s ease;
+}
+
+/* Hover néon rouge (léger) sur TOUTES les vignettes */
+.card:hover{
+  transform: translateY(-2px);
+  border-color: rgba(204,16,16,.35);
+  box-shadow:
+    0 18px 55px rgba(0,0,0,.68),
+    0 0 22px rgba(204,16,16,.14),
+    0 0 48px rgba(204,16,16,.10);
+}
+
+/* BANDEAU (normal au chargement, puis reste derrière le header au scroll) */
+.nv-bandeau-wrap{
+  position: relative;
+  top: auto;
+  z-index: 0;
+  background: rgba(0,0,0,0.35);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  backdrop-filter: blur(8px);
+  padding: 10px 0;
+}
+
+/* Quand on a scrollé un peu : le bandeau passe derrière le header et reste visible */
+.nv-bandeau-stuck{
+  /* no-op: bandeau does not stick on scroll */
+}
+.nv-bandeau-stuck .nv-bandeau{
+  width: min(1200px, calc(100% - 2rem));
+  height: 76px;
+  aspect-ratio: auto;
+  opacity: .92;
+  filter: contrast(1.02) saturate(1.45);
+}
+@media (max-width: 767px){
+  .nv-bandeau-stuck .nv-bandeau{ height: 66px; }
+}
+
+/* Encadré comme les vignettes (rouge + bord arrondi) */
+.nv-bandeau{
+  position: relative;
+  width: min(1200px, calc(100% - 2rem));
+  margin: 0 auto;
+  aspect-ratio: 1908 / 242; /* image fournie recadrée */
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(204,16,16,.38);
+  background-image: url("/assets/bandeau-crop.png");
+  background-size: cover;
+  background-position: center;
+  filter: contrast(1.05) saturate(1.55);
+  box-shadow:
+    0 18px 55px rgba(0,0,0,.58),
+    0 0 26px rgba(204,16,16,.22),
+    inset 0 0 26px rgba(204,16,16,.12);
+}
+
+/* voile rouge (teinte +50%) */
+.nv-bandeau::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(70% 160% at 50% 50%, rgba(255,35,35,0.38), transparent 62%),
+    linear-gradient(90deg, rgba(255,0,0,0.18), rgba(255,80,80,0.30), rgba(255,0,0,0.18));
+  mix-blend-mode: screen;
+  opacity: .9;
+}
+
+/* glow néon (subtil) */
+.nv-bandeau::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  box-shadow:
+    0 0 18px rgba(255,40,40,0.18),
+    0 0 44px rgba(255,0,0,0.14),
+    inset 0 0 26px rgba(255,40,40,0.12);
+  animation: nvNeonPulse 2.8s ease-in-out infinite;
+  pointer-events:none;
+}
+
+@keyframes nvNeonPulse{
+  0%,100%{
+    opacity:.55;
+    filter: drop-shadow(0 0 10px rgba(255,30,30,.22));
+  }
+  50%{
+    opacity:.95;
+    filter: drop-shadow(0 0 18px rgba(255,30,30,.38));
+  }
+}
+
+/* FADE-IN DES BLOCS AU SCROLL */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+.reveal.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* PRINT (factures) */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    text-transform: none !important;
+    letter-spacing: normal !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .invoice-print {
+    background: #ffffff !important;
+    color: #000000 !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  .invoice-print * {
+    color: #000000 !important;
+    text-shadow: none !important;
+  }
+}
+
+/* HALO PULSE LOGO SYNC (header logo) */
+@keyframes nvGlow {
+  0%,100% {
+    filter:
+      drop-shadow(0 0 8px rgba(255,0,0,0.6))
+      drop-shadow(0 0 24px rgba(255,0,0,0.25));
+    opacity: 0.8;
+  }
+  50% {
+    filter:
+      drop-shadow(0 0 16px rgba(255,0,0,1))
+      drop-shadow(0 0 48px rgba(255,0,0,0.8));
+    opacity: 1;
+  }
+}
+.glow-pulse {
+  animation: nvGlow 4s ease-in-out infinite;
+}
+
+/* IMMERSION SLIDER PANORAMIQUE */
+.nv-immersion-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio:  16 / 7.5;
+  overflow: hidden;
+}
+
+.nv-immersion-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 1s ease;
+  filter: brightness(1) saturate(1.05);
+}
+
+.nv-immersion-img.active {
+  opacity: 1;
+}
